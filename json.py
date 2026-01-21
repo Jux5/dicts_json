@@ -12,7 +12,15 @@ def read(filename):
     Returns:
         Data in dictionary format.
     """
-    pass
+    try:
+        with open(filename, 'r') as file:
+            data = json.load(file)
+    except FileNotFoundError:
+        with open(filename, 'w') as file:
+            json.dump({}, file)
+        data = {}
+
+    return data
 
 
 def change_data(data, key, value):
@@ -26,7 +34,8 @@ def change_data(data, key, value):
     Returns:
         The modified dictionary with the new key-value pair.
     """
-    pass
+    data[key] = value
+    return data
 
 def write(data, filename):
     """Write a dictionary to a JSON file.
@@ -38,7 +47,8 @@ def write(data, filename):
     Returns:
         None.
     """
-    pass
+    with open(filename, 'w') as file:
+        json.dump(data, file)
 
 
 def read_change_write(filename, key, value):

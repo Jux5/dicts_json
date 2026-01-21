@@ -26,4 +26,16 @@ def dict_examples():
     print(f"keys as list: {list(keys)}") # better to convert to something we know
 
     
-    # FIXME dynalically check if 'julius' is as a key there and if not create 'julius' with value 100
+    # check if 'julius' is a key and if not create 'julius' with value 100
+    # all three solutions below are equivalently good and work fine
+
+    # Solution 1: using setdefault (fewest words)
+    names_age.setdefault('julius', 100)
+
+    # Solution 2: checking via list(keys)
+    if 'julius' not in list(keys):
+        names_age['julius'] = 100
+
+    # Solution 3: most readable (explicit if block)
+    if 'julius' not in names_age:
+        names_age['julius'] = 100
